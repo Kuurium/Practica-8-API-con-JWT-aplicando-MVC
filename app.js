@@ -16,11 +16,11 @@ app.use(express.json());
 app.use("/productos", require("./routes/productoRoutes"));
 app.use("/auth", require("./routes/authRoutes"));
 
-// Conexion a MondoDB (la URI esta en .env)
+// Conexion a MongoDB (la URI esta en .env)
 mongoose
   .connect(process.env.MONGODB_URI)
   .then(() => {
-    console.log("Conectando a MongoDB");
+    console.log("Conectado a MongoDB");
     app.listen(PORT, () => {
       console.log(`Servidor corriendo en http://localhost:${PORT}`);
     });
